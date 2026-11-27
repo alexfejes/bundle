@@ -1,0 +1,11 @@
+{
+  "//": "BASELINE (no sideEffects, no exports). The fixes you type live are written out, with explanations, in package.fix.jsonc next to this file.",
+  "name": "@repo/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

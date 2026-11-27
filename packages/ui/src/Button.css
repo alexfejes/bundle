@@ -1,0 +1,31 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   packages/ui/src/Button.css
+   The marker we look for in dist/assets/*.css is the `.ui-button` selector.
+   If this file gets stripped, the button in Firefox falls back to the plain
+   grey browser default — which is exactly how you SEE silent CSS stripping.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.ui-button {
+  font: 600 15px/1 system-ui, sans-serif;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.ui-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgb(124 58 237 / 0.35);
+}
+
+.ui-button--primary {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.ui-button--ghost {
+  background: transparent;
+  color: #7c3aed;
+  border-color: #7c3aed;
+}
