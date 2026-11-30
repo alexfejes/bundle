@@ -2,15 +2,18 @@
 // apps/web/src/App.jsx  —  the modern consumer. Only uses Button.
 // ─────────────────────────────────────────────────────────────────────────────
 
-// BASELINE: import through the barrel ("." → packages/ui/src/index.js).
-// Even though we only ask for Button, the bundler has to evaluate index.js,
-// which also pulls in HeavyChart.jsx and its eager top-level work.
+// >>> FIX 6 of 7 — CHANGE the import below so it reads:
+//
+//     import { Button } from '@repo/ui/button'
+//
+// (just type `/button` after `@repo/ui`).
+//
+// Why: '@repo/ui' is the barrel ("." → packages/ui/src/index.js). Even though
+// we only ask for Button, the bundler has to evaluate index.js, which also
+// pulls in HeavyChart.jsx. '@repo/ui/button' is a subpath export that points
+// straight at packages/ui/src/Button.jsx, so the bundler never even opens
+// index.js or HeavyChart.jsx.
 import { Button } from '@repo/ui'
-
-// STEP 3 FIX: comment out the line above and uncomment this one.
-// "@repo/ui/button" is a subpath export → packages/ui/src/Button.jsx directly.
-// The bundler never even opens index.js or HeavyChart.jsx for this import.
-// import { Button } from '@repo/ui/button'
 
 import { useState } from 'react'
 import { SettingsPanel } from './SettingsPanel.jsx'

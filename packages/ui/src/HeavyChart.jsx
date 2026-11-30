@@ -28,44 +28,57 @@ function prepareChartData(count) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// BASELINE: EAGER INITIALISATION  (comment out these 2 lines in STEP 3)
+// >>> FIX 2 of 7 — DELETE the 2 code lines below.
 // ═════════════════════════════════════════════════════════════════════════════
-// These run at MODULE EVALUATION: the moment any file imports this module
-// (even indirectly through the barrel index.js) the chart data is built and a
-// message is logged. Top-level work like this is a SIDE EFFECT, so the bundler
-// must keep it, plus every helper it calls, even in apps/web, which never
-// renders <HeavyChart />.
+// Why: this is EAGER initialisation. These lines run the moment any file
+// imports this module (even indirectly through the barrel index.js): the
+// chart data is built and a message is logged. Top-level work like this is a
+// SIDE EFFECT, so the bundler must keep it, plus every helper it calls, even
+// in apps/web, which never renders <HeavyChart />.
 const CHART_DATA = prepareChartData(POINT_COUNT)
 console.info('[HeavyChart] eager init: prepared', CHART_DATA.points.length, 'points at module load')
 
 // ═════════════════════════════════════════════════════════════════════════════
-// STEP 3 FIX: LAZY INITIALISATION  (select this block and uncomment it live)
-// ═════════════════════════════════════════════════════════════════════════════
-// // A module-level cache. `null` means "not built yet". Declaring a variable
-// // runs nothing, so importing this module no longer does any work.
-// let chartDataCache = null
+// >>> FIX 3 of 7 — TYPE this code on the empty line under "TYPE HERE":
 //
-// // getChartData() is now the only way to reach the data. Nothing is
-// // computed until a component actually calls it.
-// function getChartData() {
-//   // First call: build the data once and remember it.
+//     let chartDataCache = null
+//
+//     function getChartData() {
+//       if (chartDataCache === null) {
+//         chartDataCache = prepareChartData(POINT_COUNT)
+//         console.info('[HeavyChart] lazy init: prepared', chartDataCache.points.length, 'points on first render')
+//       }
+//       return chartDataCache
+//     }
+//
+// What each line does (say this while you type):
+//   let chartDataCache = null
+//       A cache variable. `null` = "not built yet". Declaring a variable runs
+//       nothing, so importing this file no longer does any work.
+//   function getChartData() {
+//       The only way to reach the data. Defining a function runs nothing.
 //   if (chartDataCache === null) {
-//     chartDataCache = prepareChartData(POINT_COUNT)
-//     // Same "[HeavyChart]" prefix, but it fires on FIRST RENDER, not on
-//     // import. You can see the difference in the Firefox console.
-//     console.info('[HeavyChart] lazy init: prepared', chartDataCache.points.length, 'points on first render')
-//   }
-//   // Every later call returns the cached object: no rebuild.
+//       Only the FIRST call does the work...
+//   chartDataCache = prepareChartData(POINT_COUNT)
+//       ...builds the data once and stores it.
+//   console.info('[HeavyChart] lazy init: ...')
+//       Same "[HeavyChart]" prefix, but now it logs on FIRST RENDER, not on
+//       import. You can see the difference in the Firefox console.
 //   return chartDataCache
-// }
+//       Every later call returns the stored object: no rebuild.
+// ═════════════════════════════════════════════════════════════════════════════
+// TYPE HERE ↓
+
 
 // ── The component ────────────────────────────────────────────────────────────
 export function HeavyChart({ width = 640, height = 260, title = 'Revenue forecast' }) {
-  // BASELINE: read the object that was already built at import time.
+  // >>> FIX 4 of 7 — CHANGE the next line so it reads:
+  //
+  //     const data = getChartData()
+  //
+  // (replace `CHART_DATA` with `getChartData()`). Why: the data is now built
+  // on the first render instead of on import.
   const data = CHART_DATA
-  // STEP 3 FIX: comment out the line above and uncomment this one, so the
-  // data is built on the first render instead of on import:
-  // const data = getChartData()
 
   // Pixel padding on the left/bottom for the axis labels.
   const pad = 36
@@ -100,7 +113,7 @@ export default HeavyChart
 
 // ── Helpers (plain function declarations: defining them runs nothing) ───────
 // In the baseline, prepareChartData() calls these at import time, so they ALL
-// end up in apps/web/dist. After STEP 3 none of them do.
+// end up in apps/web/dist. After FIX 2–4 none of them do.
 
 // Fake revenue data: a seasonal sine wave + upward trend + noise.
 function buildSeries(count) {

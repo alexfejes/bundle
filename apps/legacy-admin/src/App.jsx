@@ -12,7 +12,7 @@ import { useState } from 'react'
 export default function App() {
   // Chart is hidden until you click, so in Firefox you can watch the
   // "[HeavyChart] ..." console message: eager = logs on page load,
-  // lazy (after STEP 3) = logs only when the chart first renders.
+  // lazy (after FIX 2–4) = logs only when the chart first renders.
   const [showChart, setShowChart] = useState(false)
 
   return (

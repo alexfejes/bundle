@@ -5,11 +5,12 @@
 // the barrel (and HeavyChart with it) comes back. Every import site in
 // apps/web has to move to the subpath, not just App.jsx.
 
-// BASELINE: barrel import.
+// >>> FIX 7 of 7 — CHANGE the import below so it reads:
+//
+//     import { Button } from '@repo/ui/button'
+//
+// (just type `/button` after `@repo/ui`, same as FIX 6 in App.jsx).
 import { Button } from '@repo/ui'
-
-// STEP 3 FIX: comment out the line above and uncomment this one.
-// import { Button } from '@repo/ui/button'
 
 export function SettingsPanel() {
   return (

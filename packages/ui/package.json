@@ -1,10 +1,30 @@
 {
-  "//": "BASELINE (no sideEffects, no exports). The fixes you type live are written out, with explanations, in package.fix.jsonc next to this file.",
+  "//": "Keys starting with // are notes for the video. npm ignores them. JSON has no comments, so this is how notes go in package.json.",
   "name": "@repo/ui",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "main": "./src/index.js",
+  
+
+  "//FIX 1 of 7": "TYPE on the empty line below:   'sideEffects': false,   (use DOUBLE quotes when you type). Build, check, then DELETE it again.",
+  "//FIX 1 why": "Says NO file in this package has side effects, so anything unused gets dropped. apps/web shrinks, but it is a lie: import './Button.css' is pure side effect, so bundlers that trust this flag silently strip the CSS.",
+
+  "//FIX 5 of 7": "TYPE these lines on the empty line below (use DOUBLE quotes when you type):",
+  "//FIX 5 line 1": "'sideEffects': ['**/*.css'],",
+  "//FIX 5 line 2": "'exports': {",
+  "//FIX 5 line 3": "  '.': './src/index.js',",
+  "//FIX 5 line 4": "  './button': './src/Button.jsx',",
+  "//FIX 5 line 5": "  './heavy-chart': './src/HeavyChart.jsx',",
+  "//FIX 5 line 6": "  './package.json': './package.json'",
+  "//FIX 5 line 7": "},",
+  "//FIX 5 why sideEffects": "An allow-list: .css files DO have side effects, so they are always kept. Unused .js/.jsx can be dropped. '**/' means any folder.",
+  "//FIX 5 why exports": "The public entry points. Once 'exports' exists, ONLY these paths can be imported.",
+  "//FIX 5 why .": "@repo/ui = the original barrel. KEEP IT: apps/legacy-admin imports from here.",
+  "//FIX 5 why ./button": "@repo/ui/button goes straight to Button.jsx, so the bundler never opens the barrel or HeavyChart.",
+  "//FIX 5 why ./heavy-chart": "@repo/ui/heavy-chart lets an app import only the chart.",
+  "//FIX 5 why ./package.json": "Some tools read this file; 'exports' would block it unless listed.",
+
   "peerDependencies": {
     "react": "^19.0.0"
   }
