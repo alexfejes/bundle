@@ -11,9 +11,9 @@ import { gzipSync } from 'node:zlib' // measure gzip size like Vite does
 import { probeCssStripping } from './probe-css-stripping.mjs'
 
 // THE BUDGET: max size of apps/web's own JS chunk (React lives in the separate
-// vendor chunk and is not counted). Baseline is ~2.6 kB because chart code
-// leaks in; after the fix it is ~1.6 kB.
-const WEB_APP_CHUNK_BUDGET_KB = 2.0
+// vendor chunk and is not counted). Baseline is ~2.9 kB because chart code
+// leaks in; after the fix it is ~1.9 kB.
+const WEB_APP_CHUNK_BUDGET_KB = 2.5
 
 let failures = 0 // count of failed checks → decides the exit code
 

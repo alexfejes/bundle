@@ -19,19 +19,28 @@ import { useState } from 'react'
 import { SettingsPanel } from './SettingsPanel.jsx'
 
 export default function App() {
-  // Simple click counter so the button visibly does something on camera.
-  const [count, setCount] = useState(0)
+  // How many teammates were invited (the button visibly does something).
+  const [invited, setInvited] = useState(0)
 
   return (
-    <main>
-      <h1>apps/web</h1>
-      <p>Uses only &lt;Button /&gt; from @repo/ui. The chart code should NOT be in this bundle.</p>
+    <div className="shell">
+      <header className="topbar">
+        <strong>Pulse</strong>
+        <nav>Dashboard · Projects · Settings</nav>
+      </header>
 
-      {/* If Button.css made it into dist/, this is a purple pill.
-          If it was silently stripped, it is a plain grey browser button. */}
-      <Button onClick={() => setCount((c) => c + 1)}>Clicked {count} times</Button>
+      <main className="page">
+        <h1>Settings</h1>
 
-      <SettingsPanel />
-    </main>
+        <section className="card">
+          <h2>Team</h2>
+          <p>{invited} teammates invited this week</p>
+          {/* Purple pill = Button.css made it into the build. */}
+          <Button onClick={() => setInvited((n) => n + 1)}>Invite teammate</Button>
+        </section>
+
+        <SettingsPanel />
+      </main>
+    </div>
   )
 }

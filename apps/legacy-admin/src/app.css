@@ -1,0 +1,11 @@
+/* App layout for apps/legacy-admin. Button styles come from @repo/ui (Button.css). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f5f7; color: #1f2937; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #1f2937; color: #fff; }
+.topbar strong { font-size: 20px; }
+.topbar nav { color: #9ca3af; font-size: 14px; }
+.page { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
+.card h2 { margin: 0 0 4px; font-size: 18px; }
+.card p { color: #6b7280; margin: 0 0 16px; }
+.chart { margin-top: 24px; }

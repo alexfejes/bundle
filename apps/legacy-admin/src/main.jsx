@@ -2,6 +2,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+// The app's own layout styles (Button styles come from @repo/ui).
+import './app.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

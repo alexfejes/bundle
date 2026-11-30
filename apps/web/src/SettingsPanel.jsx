@@ -14,11 +14,15 @@ import { Button } from '@repo/ui'
 
 export function SettingsPanel() {
   return (
-    <section style={{ marginTop: 32 }}>
-      <h2>Settings</h2>
-      {/* Two variants so you can confirm both CSS classes survived the build. */}
-      <div style={{ display: 'flex', gap: 12 }}>
-        <Button>Save</Button>
+    <section className="card">
+      <h2>Profile</h2>
+      <label>
+        Display name
+        <input defaultValue="Sam Rivera" />
+      </label>
+      {/* Two Button variants: primary (filled) and ghost (outlined). */}
+      <div className="actions">
+        <Button>Save changes</Button>
         <Button variant="ghost">Cancel</Button>
       </div>
     </section>
